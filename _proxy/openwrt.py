@@ -234,7 +234,8 @@ def ssh_check(command):
     '''
 
     if not _proxy_connect():
-        return False
+        log.error("proxy not connected")
+        return "", "proxy not connected", -1
 
     try:
         out, err = DETAILS['server'].sendline('%s; echo $?' % (command))
@@ -242,9 +243,8 @@ def ssh_check(command):
         out, _, ret = out.rpartition('\n')
         return out, err, int(ret)
     except TerminalException as e:
-        log.error(e)
-        return False
-
+        log.exception(e)
+        return "", str(e), -1
 
 def ssh_file_content(filename):
     '''
