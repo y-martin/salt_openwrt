@@ -32,20 +32,20 @@ def config_set(name=None, value=None):
     openwrt_ret  = __salt__["openwrt.config_get"](name)
     if openwrt_ret == value:
         ret["result"] = True
-        ret["comment"] = "UCI key {} already set to {}".format(name, value)
+        ret["comment"] = "UCI key {} value unchanged".format(name)
         return ret
 
     if __opts__["test"]:
         ret["result"] = None
-        ret["comment"] = "UCI key {} will change to {}".format(name, value)
+        ret["comment"] = "UCI key {} value will be updated".format(name)
         return ret
 
     openwrt_ret = __salt__["openwrt.config_set"](name, value)
     if openwrt_ret == True:
         ret["result"] = True
         ret["changes"] = {"value": "updated"}
-        ret["comment"] = "UCI key {} changed to {}".format(name, value)
+        ret["comment"] = "UCI key {} value updated".format(name)
         return ret
 
-    ret["comment"] = "Failed to change UCI key {} to {}".format(name, value)
+    ret["comment"] = "Failed to change UCI key {}".format(name)
     return ret
